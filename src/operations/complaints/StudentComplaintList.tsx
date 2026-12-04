@@ -23,6 +23,7 @@ export const StudentComplaintList = () => {
         icon={<ReportProblem />}
         emptyListMessage="Vous n'avez déposé aucune réclamation"
         datagridProps={{rowClick: "show"}}
+        wrapperSx={{mt: "20px"}}
         directActions={
           <Box sx={{display: "flex", alignItems: "center", gap: 1.5}}>
             <StudentComplaintFilter />

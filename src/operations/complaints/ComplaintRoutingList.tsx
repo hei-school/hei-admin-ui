@@ -22,6 +22,7 @@ export const ComplaintRoutingList = () => {
         icon={<AssignmentInd />}
         emptyListMessage="Aucun assignement de manager pour le moment"
         datagridProps={{rowClick: false}}
+        wrapperSx={{mt: "20px"}}
         filterButtons={<ComplaintRoutingInlineFilter />}
         directActions={
           <Button

@@ -106,10 +106,23 @@ const AppBase = () => {
       <Resource name="course" {...course} />
       <Resource name="cor" {...cor} />
       <Resource name="student-cor" {...studentCor} />
-      <Resource name="complaints" {...complaints} />
-      <Resource name="student-complaints" {...studentComplaints} />
+      <Resource
+        name="complaints"
+        {...complaints}
+        options={{label: "Réclamations"}}
+      />
+      <Resource
+        name="student-complaints"
+        {...studentComplaints}
+        options={{label: "Réclamations"}}
+      />
       <Resource name="complaint-status-history" />
-      <Resource name="complaint-routings" {...complaintRoutings} />
+      <Resource name="complaint-attachments" />
+      <Resource
+        name="complaint-routings"
+        {...complaintRoutings}
+        options={{label: "Assignements des managers"}}
+      />
       <Resource name="events" {...events} />
       <Resource name="users-letters" />
       <Resource name="letters" />

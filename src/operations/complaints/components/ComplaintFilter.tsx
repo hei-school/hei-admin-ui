@@ -71,55 +71,54 @@ export const ComplaintFilter = () => {
       </Select>
 
       {canFilterByResponsable && (
-        <>
-          <Autocomplete
-            size="small"
-            sx={{minWidth: 220}}
-            options={staffOptions}
-            loading={staffLoading}
-            inputValue={staffInput}
-            value={selectedStaff}
-            onInputChange={(_, newInputValue) => setStaffInput(newInputValue)}
-            onChange={(_, newValue) => {
-              setSelectedStaff(newValue);
-              updateFilter("assigneeId", newValue?.id);
-            }}
-            getOptionLabel={getStaffOptionLabel}
-            isOptionEqualToValue={(option, selectedValue) =>
-              option.id === selectedValue.id
-            }
-            noOptionsText={
-              staffInput.length < MIN_CHARS
-                ? `Tapez au moins ${MIN_CHARS} caractères`
-                : "Aucun résultat"
-            }
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="Responsable"
-                variant="outlined"
-                data-testid="filter-complaint-responsable"
-              />
-            )}
-          />
-          <DateTimePicker
-            label="De"
-            format="DD/MM/YYYY"
-            ampm={false}
-            value={filterValues.from ? dayjs(filterValues.from) : null}
-            onChange={(value) => updateFilter("from", value?.toISOString())}
-            slotProps={{textField: {size: "small", sx: {minWidth: 170}}}}
-          />
-          <DateTimePicker
-            label="À"
-            format="DD/MM/YYYY"
-            ampm={false}
-            value={filterValues.to ? dayjs(filterValues.to) : null}
-            onChange={(value) => updateFilter("to", value?.toISOString())}
-            slotProps={{textField: {size: "small", sx: {minWidth: 170}}}}
-          />
-        </>
+        <Autocomplete
+          size="small"
+          sx={{minWidth: 220}}
+          options={staffOptions}
+          loading={staffLoading}
+          inputValue={staffInput}
+          value={selectedStaff}
+          onInputChange={(_, newInputValue) => setStaffInput(newInputValue)}
+          onChange={(_, newValue) => {
+            setSelectedStaff(newValue);
+            updateFilter("assigneeId", newValue?.id);
+          }}
+          getOptionLabel={getStaffOptionLabel}
+          isOptionEqualToValue={(option, selectedValue) =>
+            option.id === selectedValue.id
+          }
+          noOptionsText={
+            staffInput.length < MIN_CHARS
+              ? `Tapez au moins ${MIN_CHARS} caractères`
+              : "Aucun résultat"
+          }
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              label="Responsable"
+              variant="outlined"
+              data-testid="filter-complaint-responsable"
+            />
+          )}
+        />
       )}
+
+      <DateTimePicker
+        label="De"
+        format="DD/MM/YYYY"
+        ampm={false}
+        value={filterValues.from ? dayjs(filterValues.from) : null}
+        onChange={(value) => updateFilter("from", value?.toISOString())}
+        slotProps={{textField: {size: "small", sx: {minWidth: 170}}}}
+      />
+      <DateTimePicker
+        label="À"
+        format="DD/MM/YYYY"
+        ampm={false}
+        value={filterValues.to ? dayjs(filterValues.to) : null}
+        onChange={(value) => updateFilter("to", value?.toISOString())}
+        slotProps={{textField: {size: "small", sx: {minWidth: 170}}}}
+      />
     </Box>
   );
 };

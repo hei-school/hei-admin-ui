@@ -6,6 +6,7 @@ import {
   Newspaper as AnnouncementIcon,
   Archive as ArchiveIcon,
   ReportProblem as ComplaintIcon,
+  ListAlt as ComplaintListIcon,
   SupervisorAccount as ComplaintRoutingIcon,
   PostAdd as CreateFeesIcon,
   AccountBalanceWallet as CreditPaymentsIcon,
@@ -169,7 +170,7 @@ const AdminMenu = () => {
       >
         <ListMenuItem
           label="Liste des réclamations"
-          icon={<ComplaintIcon />}
+          icon={<ComplaintListIcon />}
           to="/complaints"
           onClick={() => trackNavClick("complaints", role)}
         />

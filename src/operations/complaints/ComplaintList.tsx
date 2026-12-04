@@ -2,7 +2,6 @@ import {DateField} from "@/operations/common/components/fields";
 import {HaList} from "@/ui/haList";
 import {Complaint} from "@haapi-3d601c85/typescript-client";
 import {ReportProblem} from "@mui/icons-material";
-import {Box} from "@mui/material";
 import {FunctionField, ShowButton, TextField} from "react-admin";
 import {ComplaintFilter} from "./components/ComplaintFilter";
 import {ComplaintStatusChip} from "./components/ComplaintStatusChip";
@@ -15,11 +14,8 @@ export const ComplaintList = () => (
     icon={<ReportProblem />}
     emptyListMessage="La liste des réclamations est vide"
     datagridProps={{rowClick: "show"}}
-    header={
-      <Box sx={{px: 2.5, pt: 2}}>
-        <ComplaintFilter />
-      </Box>
-    }
+    wrapperSx={{mt: "20px"}}
+    directActions={<ComplaintFilter />}
   >
     <TextField source="title" label="Titre" />
     <FunctionField<Complaint>

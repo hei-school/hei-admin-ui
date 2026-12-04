@@ -2,21 +2,33 @@ import {DateField} from "@/operations/common/components/fields";
 import {HaList} from "@/ui/haList";
 import {ComplaintStatusHistory} from "@haapi-3d601c85/typescript-client";
 import {History} from "@mui/icons-material";
+import {SxProps, Theme} from "@mui/material";
+import {ReactNode} from "react";
 import {FunctionField, TextField} from "react-admin";
 import {ComplaintStatusChip} from "./ComplaintStatusChip";
 
 export const ComplaintStatusHistoryList = ({
   complaintId,
-}: Readonly<{complaintId: string}>) => (
+  wrapperSx,
+  title = "Historique des statuts",
+  icon = <History />,
+}: Readonly<{
+  complaintId: string;
+  wrapperSx?: SxProps<Theme>;
+  title?: ReactNode;
+  icon?: ReactNode;
+}>) => (
   <HaList
-    title="Historique des statuts"
+    title={title}
     resource="complaint-status-history"
-    icon={<History />}
+    icon={icon}
     emptyListMessage="Aucun historique pour cette réclamation"
     datagridProps={{rowClick: false}}
     listProps={{
       filter: {complaintId},
+      title: " ",
     }}
+    wrapperSx={wrapperSx}
   >
     <FunctionField<ComplaintStatusHistory>
       label="Statut"

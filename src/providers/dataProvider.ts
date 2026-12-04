@@ -4,6 +4,7 @@ import {
 } from "@/providers/HaDataProviderType";
 import announcementProvider from "@/providers/announcementProvider";
 import commentProvider from "@/providers/commentProvider";
+import complaintAttachmentProvider from "@/providers/complaintAttachmentProvider";
 import complaintProvider from "@/providers/complaintProvider";
 import complaintRoutingProvider from "@/providers/complaintRoutingProvider";
 import complaintStatusHistoryProvider from "@/providers/complaintStatusHistoryProvider";
@@ -159,6 +160,7 @@ const providerMap = {
   "complaints": complaintProvider,
   "student-complaints": studentComplaintProvider,
   "complaint-status-history": complaintStatusHistoryProvider,
+  "complaint-attachments": complaintAttachmentProvider,
   "complaint-routings": complaintRoutingProvider,
   "unlinked-students": unlikedStudentProvider,
   "import-students": studentImportProvider,

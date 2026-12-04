@@ -4,6 +4,7 @@ import {
   Newspaper as AnnouncementIcon,
   Archive as ArchiveIcon,
   ReportProblem as ComplaintIcon,
+  ListAlt as ComplaintListIcon,
   SupervisorAccount as ComplaintRoutingIcon,
   SafetyDivider as CorIcon,
   PostAdd as CreateFeesIcon,
@@ -133,7 +134,7 @@ const ManagerMenu = () => {
       >
         <ListMenuItem
           label="Liste des réclamations"
-          icon={<ComplaintIcon />}
+          icon={<ComplaintListIcon />}
           to="/complaints"
         />
         <ListMenuItem
