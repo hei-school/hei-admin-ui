@@ -19,8 +19,6 @@ interface ComplaintAttachmentPayload {
   file?: {rawFile?: File};
 }
 
-// the backend rejects a filename containing an extension (it detects the
-// content type from the file's bytes instead)
 const stripExtension = (filename: string) => filename.replace(/\.[^./]+$/, "");
 
 const complaintAttachmentProvider: HaDataProviderType<
