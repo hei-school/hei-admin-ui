@@ -17,12 +17,12 @@ describe("AdminWelcome Page", () => {
     cy.intercept("GET", `/letters/stats`, statsMocks).as("getStats");
     cy.intercept(
       "GET",
-      `/letters?page=1&page_size=12`,
+      `/letters?page=1&page_size=12**`,
       lettersMocks.slice(0)
     ).as("getAllLetters");
     cy.intercept(
       "GET",
-      `/letters?page=2&page_size=12`,
+      `/letters?page=2&page_size=12**`,
       lettersMocks.slice(0, ITEM_PER_LIST)
     ).as("getAllLetters2");
     cy.intercept(
@@ -48,6 +48,12 @@ describe("AdminWelcome Page", () => {
     cy.intercept("GET", `advanced-stats**`, advanceStatsMocks).as(
       "getAdvancedStats"
     );
+    // the pending-actions notification bell (mounted on every admin page)
+    // fires these in the background; mock them so they don't hit the real API
+    cy.intercept("GET", `/comments?page=1&page_size=500`, []);
+    cy.intercept("GET", `/students/credit-payments**`, []);
+    cy.intercept("GET", `/retake_exams**`, []);
+    cy.intercept("GET", `/complaints**`, []);
     cy.intercept(
       "GET",
       `/announcements?page=1&page_size=4`,
