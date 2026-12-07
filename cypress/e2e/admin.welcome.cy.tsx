@@ -65,6 +65,9 @@ describe("AdminWelcome Page", () => {
       announcementsMock.slice(0, 4)
     ).as("getAnnouncements2");
     cy.intercept("GET", `/fees**`, {data: [unpaidFeeMock]}).as("getFees");
+    // cy.mockLogin visite la page avant que ces interceptions soient posees :
+    // sans cette visite, les requetes du tableau de bord partent vers l'API
+    cy.visit("/");
   });
 
   it("should display 'Bonjour' greeting in WelcomingCard", () => {
