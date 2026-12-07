@@ -1,1 +1,0 @@
-http://localhost:5173/students/student1_id/show
