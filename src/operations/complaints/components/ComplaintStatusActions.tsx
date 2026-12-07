@@ -130,6 +130,7 @@ export const ComplaintStatusActions = () => {
         <DialogActions>
           <Button onClick={toggleAssigning}>Annuler</Button>
           <Button
+            data-testid="confirm-assign-complaint"
             variant="contained"
             disabled={assigneeIds.length === 0}
             onClick={submitAssign}

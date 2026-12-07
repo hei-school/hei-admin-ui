@@ -60,7 +60,7 @@ describe("Complaints Manager", () => {
     cy.contains(".MuiAutocomplete-popper li", teachersMock[0].first_name!)
       .first()
       .click();
-    cy.contains("button", "Assigner").last().click();
+    cy.getByTestid("confirm-assign-complaint").click();
     cy.wait("@assignComplaint");
     cy.contains("Réclamation assignée avec succès.").should("be.visible");
   });
