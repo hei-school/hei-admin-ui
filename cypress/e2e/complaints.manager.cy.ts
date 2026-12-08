@@ -80,6 +80,17 @@ describe("Complaints Manager", () => {
     cy.contains(complaintMock[1].title!).should("be.visible");
   });
 
+  it("should navigate to the complaint pages from the menu", () => {
+    cy.intercept("GET", "/complaint-routings?*", []).as("getRoutings");
+
+    cy.getByTestid("complaints-menu").click();
+    cy.get('a[href="/complaint-routings"]').click();
+    cy.url().should("include", "/complaint-routings");
+
+    cy.get('a[href="/complaints"]').click();
+    cy.url().should("include", "/complaints");
+  });
+
   it("should reject a complaint with a reason", () => {
     cy.intercept("PUT", `/complaints/${complaintMock[0].id}/status`, {
       ...complaintMock[0],

@@ -1,5 +1,6 @@
 import {
   Complaint,
+  ComplaintAttachment,
   ComplaintStatusHistory,
 } from "@haapi-3d601c85/typescript-client";
 
@@ -66,5 +67,44 @@ export const complaintStatusHistoryMock: ComplaintStatusHistory[] = [
       last_name: "Rakotondrabe",
     },
     datetime: new Date("2025-10-03T10:00:00.000Z"),
+  },
+];
+
+// une image (aperçu affiché), un type sans aperçu, et un fichier sans URL
+export const complaintAttachmentMock: ComplaintAttachment[] = [
+  {
+    id: "ATTACHMENT001",
+    file_name: "capture-note",
+    content_type: "image/png",
+    file_url: "https://files.example.com/capture-note.png",
+    uploaded_by: {
+      id: "STD001",
+      first_name: "Rabe",
+      last_name: "Rakoto",
+    },
+    created_at: new Date("2025-10-02T09:10:00.000Z"),
+  },
+  {
+    id: "ATTACHMENT002",
+    file_name: "releve-notes",
+    content_type: "text/csv",
+    file_url: "https://files.example.com/releve-notes.csv",
+    uploaded_by: {
+      id: "STAFF001",
+      first_name: "Jean",
+      last_name: "Rakotondrabe",
+    },
+    created_at: new Date("2025-10-03T11:30:00.000Z"),
+  },
+  {
+    id: "ATTACHMENT003",
+    file_name: "fichier-sans-url",
+    content_type: "image/jpeg",
+    uploaded_by: {
+      id: "STAFF001",
+      first_name: "Jean",
+      last_name: "Rakotondrabe",
+    },
+    created_at: new Date("2025-10-04T08:00:00.000Z"),
   },
 ];
