@@ -82,10 +82,12 @@ describe("Complaints Manager", () => {
 
   it("should navigate to the complaint pages from the menu", () => {
     cy.intercept("GET", "/complaint-routings?*", []).as("getRoutings");
+    cy.intercept("GET", "/managers?*", managersMock).as("getRoutingManagers");
 
     cy.getByTestid("complaints-menu").click();
     cy.get('a[href="/complaint-routings"]').click();
     cy.url().should("include", "/complaint-routings");
+    cy.wait(["@getRoutings", "@getRoutingManagers"]);
 
     cy.get('a[href="/complaints"]').click();
     cy.url().should("include", "/complaints");
