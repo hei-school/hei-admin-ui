@@ -11,7 +11,7 @@ import {
   useMediaQuery,
 } from "@mui/material";
 import {MouseEvent, useEffect, useState} from "react";
-import {useDataProvider} from "react-admin";
+import {useDataProvider, useGetList} from "react-admin";
 
 import defaultProfilePicture from "@/assets/blank-profile-photo.png";
 import {PALETTE_COLORS} from "@/haTheme";
@@ -49,11 +49,15 @@ const MAIL_REPORT_DESTINATIONS = [
 
 const LastComments = () => {
   const [showComments, , toggleShowComments] = useToggle(false);
+  const {data: comments} = useGetList("comments", {
+    pagination: {page: 1, perPage: 500},
+  });
+  const commentCount = comments?.length ?? 0;
 
   return (
     <>
       <IconButton data-testid="appbar-comments" onClick={toggleShowComments}>
-        <Badge color="error" variant="dot">
+        <Badge color="error" badgeContent={commentCount} max={99}>
           <Comment
             sx={{color: PALETTE_COLORS.primary, fontSize: "35px", mt: 0.5}}
           />
@@ -127,7 +131,7 @@ const UserInfo = () => {
   const [user, setUser] = useState<
     Teacher | Student | Manager | Organizer | StaffMember | Admin | Monitor
   >();
-  const {isManager, isAdmin, isTeacher} = useRole();
+  const {isManager, isAdmin, isTeacher, isStudent} = useRole();
   const isSmall = useMediaQuery("(max-width:900px)");
   const role = authProvider.getCachedWhoami().role;
   const id = authProvider.getCachedWhoami().id;
@@ -176,11 +180,10 @@ const UserInfo = () => {
             />
           </a>
           {(isManager() || isAdmin() || isTeacher()) && <LastComments />}
-          {isAdmin() || isManager() ? (
+          {(isAdmin() || isManager() || isTeacher() || isStudent()) && (
             <PendingActionsNotifications />
-          ) : (
-            <FeedbackInfos />
           )}
+          {!isAdmin() && !isManager() && <FeedbackInfos />}
           <Box
             sx={{
               display: "flex",
