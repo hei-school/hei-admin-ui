@@ -42,10 +42,7 @@ const StyledUserInfo = styled("div")({
   gap: 20,
 });
 
-const MAIL_REPORT_DESTINATIONS = [
-  "herimamy@mail.hei.school",
-  "freddy@mail.hei.school",
-];
+const MAIL_REPORT_DESTINATIONS = ["freddy@mail.hei.school"];
 
 const LastComments = () => {
   const [showComments, , toggleShowComments] = useToggle(false);
