@@ -43,8 +43,7 @@ const StyledUserInfo = styled("div")({
 });
 
 const MAIL_REPORT_DESTINATIONS = [
-  "toky@mail.hei.school",
-  "manitra@mail.hei.school",
+  "herimamy@mail.hei.school",
   "freddy@mail.hei.school",
 ];
 
