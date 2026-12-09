@@ -3,6 +3,7 @@ import {ProfileLayout} from "@/operations/common/components/ProfileLayout";
 import {Show} from "@/operations/common/components/Show";
 import {ToRaRecord} from "@/operations/common/utils/types";
 import {DocMenu} from "@/operations/students/components/DocMenu";
+import {RetryMpbsVerificationButton} from "@/operations/students/components/RetryMpbsVerificationButton";
 import {useRole} from "@/security/hooks";
 import {COMMON_OUTLINED_BUTTON_PROPS} from "@/ui/constants/common_styles";
 import {Student, WhoamiRoleEnum} from "@haapi-3d601c85/typescript-client";
@@ -45,6 +46,7 @@ export const ActionsOnShow = () => {
           />
           <DocMenu studentId={student.id} />
           <BadgeMenu studentId={student.id} studentRef={student.ref} />
+          <RetryMpbsVerificationButton studentId={student.id} />
         </div>
       )}
       {role.isMonitor() && (
