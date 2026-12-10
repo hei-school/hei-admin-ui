@@ -1,12 +1,6 @@
 import {getAxiosInstance} from "@/config/axios";
-import {payingApi} from "@/providers/api";
 import authProvider from "@/providers/authProvider";
-import {
-  Fee,
-  FeeStatusEnum,
-  Mpbs,
-  MpbsStatus,
-} from "@haapi-3d601c85/typescript-client";
+import {FeeStatusEnum, MpbsStatus} from "@haapi-3d601c85/typescript-client";
 
 // POST /mpbs/verifications/retry n'est pas encore dans le client genere
 // (@haapi-3d601c85/typescript-client 1.187.1) : appel direct en attendant.
@@ -23,6 +17,7 @@ export type MpbsVerificationRetryItem = {
   mpbs_id?: string;
   psp_id?: string;
   fee_id?: string;
+  student?: {ref?: string; first_name?: string; last_name?: string};
   previous_status?: MpbsStatus;
   new_status?: MpbsStatus;
   fee_status?: FeeStatusEnum;
@@ -47,80 +42,18 @@ const authHeaders = () => {
   return bearer ? {Authorization: `Bearer ${bearer}`} : {};
 };
 
-// Avec mpbs_ids, le back ne revérifie que ces paiements (max_count est ignore).
-// Il refuse toute la requete (400) si l'un d'eux n'est pas PENDING/FAILED ou
-// n'a pas de psp_id : d'ou le filtrage en amont dans getRetryableMpbs.
-export const retryMpbsVerifications = (mpbsIds: string[]) =>
+// Sans mpbs_ids, le back revérifie lui-meme les paiements PENDING/FAILED qui
+// ont une reference de transaction, au plus MPBS_RETRY_MAX_COUNT par appel.
+export const MPBS_RETRY_MAX_COUNT = 50;
+
+export const retryMpbsVerifications = () =>
   getAxiosInstance()
     .post<MpbsVerificationRetryResult>(
       `${API_URL}mpbs/verifications/retry`,
-      {mpbs_ids: mpbsIds},
+      {max_count: MPBS_RETRY_MAX_COUNT},
       {headers: authHeaders()}
     )
     .then(({data}) => data);
-
-const FEES_PAGE_SIZE = 100;
-const MAX_FEES_PAGES = 20;
-
-const RETRYABLE_STATUSES: MpbsStatus[] = [
-  MpbsStatus.PENDING,
-  MpbsStatus.FAILED,
-];
-
-const getAllStudentFees = async (studentId: string) => {
-  const fees: Fee[] = [];
-  for (let page = 1; page <= MAX_FEES_PAGES; page++) {
-    const {data} = await payingApi().getFeesByStudentId(
-      studentId,
-      page,
-      FEES_PAGE_SIZE
-    );
-    fees.push(...data);
-    if (data.length < FEES_PAGE_SIZE) break;
-  }
-  return fees;
-};
-
-export type RetryableMpbs = {
-  id: string;
-  psp_id: string;
-  psp_type?: Mpbs["psp_type"];
-  status: MpbsStatus;
-  amount?: number;
-  fee_comment?: string;
-};
-
-// Memes regles que MpbsVerificationRetryService.getRetryableById (mode
-// mpbs_ids) : statut PENDING ou FAILED, et une reference de transaction
-// (psp_id) a redemander au PSP.
-export const getRetryableMpbs = async (
-  studentId: string
-): Promise<RetryableMpbs[]> => {
-  const fees = await getAllStudentFees(studentId);
-  const byId = new Map<string, RetryableMpbs>();
-  fees.forEach((fee) =>
-    (fee.mpbs ?? []).forEach((mpbs) => {
-      const pspId = mpbs.psp_id?.trim();
-      if (
-        !mpbs.id ||
-        !pspId ||
-        !RETRYABLE_STATUSES.includes(mpbs.status!) ||
-        byId.has(mpbs.id)
-      ) {
-        return;
-      }
-      byId.set(mpbs.id, {
-        id: mpbs.id,
-        psp_id: pspId,
-        psp_type: mpbs.psp_type,
-        status: mpbs.status!,
-        amount: mpbs.amount,
-        fee_comment: fee.comment,
-      });
-    })
-  );
-  return [...byId.values()];
-};
 
 const OUTCOMES_NEEDING_ATTENTION: MpbsVerificationRetryOutcome[] = [
   "FAILED_IN_PSP",
@@ -135,7 +68,22 @@ export const itemsNeedingAttention = (result: MpbsVerificationRetryResult) =>
     (item) => item.outcome && OUTCOMES_NEEDING_ATTENTION.includes(item.outcome)
   );
 
+export const retriedCountOf = (result: MpbsVerificationRetryResult) =>
+  result.retried ?? result.items?.length ?? 0;
+
+// Le back s'arrete a max_count : s'il l'a atteint, d'autres paiements peuvent
+// encore attendre une revérification.
+export const isRetryLimitReached = (result: MpbsVerificationRetryResult) =>
+  retriedCountOf(result) >= MPBS_RETRY_MAX_COUNT;
+
+export const NOTHING_TO_RETRY_MESSAGE =
+  "Aucun paiement en attente à revérifier.";
+
 export const summarizeRetry = (result: MpbsVerificationRetryResult) => {
+  const retried = retriedCountOf(result);
+  if (retried === 0) {
+    return NOTHING_TO_RETRY_MESSAGE;
+  }
   const parts = [
     [result.verified, "confirmé(s)"],
     [result.still_verifying, "toujours en attente"],
@@ -145,6 +93,8 @@ export const summarizeRetry = (result: MpbsVerificationRetryResult) => {
   ]
     .filter(([count]) => Number(count) > 0)
     .map(([count, label]) => `${count} ${label}`);
-  const retried = result.retried ?? result.items?.length ?? 0;
-  return `${retried} paiement(s) revérifié(s)${parts.length ? ` : ${parts.join(", ")}` : ""}.`;
+  const summary = `${retried} paiement(s) revérifié(s)${parts.length ? ` : ${parts.join(", ")}` : ""}.`;
+  return isRetryLimitReached(result)
+    ? `${summary} D'autres paiements peuvent rester à revérifier : relancez la vérification.`
+    : summary;
 };
