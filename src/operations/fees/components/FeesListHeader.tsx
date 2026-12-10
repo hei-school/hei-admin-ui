@@ -12,6 +12,7 @@ import {isGeneratingStats} from "../utils/FeeStatsGeneration";
 import {buildRows, computeTotals} from "../utils/FeeStatsRows";
 import {FeesStatsHeader} from "./FeeStatsHeader";
 import {FeeStatsTable} from "./FeeStatsTable";
+import {RetryMpbsVerificationButton} from "./RetryMpbsVerificationButton";
 import {StatsStatus} from "./StatsStatus";
 import {STATS_TITLE_SX, VERIFY_BUTTON_SX} from "./StyleFeeStat";
 import {UpdateStatsButton} from "./UpdateStatsButton";
@@ -122,7 +123,14 @@ const StatsTitle = ({title, isMpbs, stats}: StatsTitleProps) => (
       </Typography>
       <DateRangePopover />
     </Box>
-    {isMpbs ? <ImportTransactionsButton /> : <StatsStatus stats={stats} />}
+    {isMpbs ? <MpbsActions /> : <StatsStatus stats={stats} />}
+  </Box>
+);
+
+const MpbsActions = () => (
+  <Box display="flex" alignItems="center" gap={1} flexWrap="wrap">
+    <ImportTransactionsButton />
+    <RetryMpbsVerificationButton />
   </Box>
 );
 
