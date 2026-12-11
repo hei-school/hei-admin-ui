@@ -2,10 +2,7 @@ import {getAxiosInstance} from "@/config/axios";
 import authProvider from "@/providers/authProvider";
 import {FeeStatusEnum, MpbsStatus} from "@haapi-3d601c85/typescript-client";
 
-// POST /mpbs/verifications/retry n'est pas encore dans le client genere
-// (@haapi-3d601c85/typescript-client 1.187.1) : appel direct en attendant.
-// TODO: remplacer par payingApi().retryMpbsVerifications une fois le client mis a jour.
-
+ 
 export type MpbsVerificationRetryOutcome =
   | "VERIFIED"
   | "STILL_VERIFYING"
@@ -41,9 +38,7 @@ const authHeaders = () => {
   const {bearer} = authProvider.getCachedWhoami();
   return bearer ? {Authorization: `Bearer ${bearer}`} : {};
 };
-
-// Sans mpbs_ids, le back revérifie lui-meme les paiements PENDING/FAILED qui
-// ont une reference de transaction, au plus MPBS_RETRY_MAX_COUNT par appel.
+ 
 export const MPBS_RETRY_MAX_COUNT = 50;
 
 export const retryMpbsVerifications = () =>
@@ -60,9 +55,7 @@ const OUTCOMES_NEEDING_ATTENTION: MpbsVerificationRetryOutcome[] = [
   "REFERENCE_NOT_FOUND_IN_PSP",
   "ERROR",
 ];
-
-// Les paiements que le manager doit regarder de plus pres : l'operateur les a
-// refuses, ne les connait pas, ou la verification a plante.
+ 
 export const itemsNeedingAttention = (result: MpbsVerificationRetryResult) =>
   (result.items ?? []).filter(
     (item) => item.outcome && OUTCOMES_NEEDING_ATTENTION.includes(item.outcome)
@@ -70,9 +63,7 @@ export const itemsNeedingAttention = (result: MpbsVerificationRetryResult) =>
 
 export const retriedCountOf = (result: MpbsVerificationRetryResult) =>
   result.retried ?? result.items?.length ?? 0;
-
-// Le back s'arrete a max_count : s'il l'a atteint, d'autres paiements peuvent
-// encore attendre une revérification.
+ 
 export const isRetryLimitReached = (result: MpbsVerificationRetryResult) =>
   retriedCountOf(result) >= MPBS_RETRY_MAX_COUNT;
 

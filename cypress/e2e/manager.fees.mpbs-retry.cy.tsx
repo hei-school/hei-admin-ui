@@ -1,8 +1,6 @@
 import {feesMpbsMock} from "../fixtures/api_mocks/fees-mocks";
 import {advancedStats} from "../fixtures/api_mocks/fees-stats";
-
-// Simule POST /mpbs/verifications/retry (hei-admin-api) : sans mpbs_ids, le
-// back revérifie lui-meme les paiements PENDING/FAILED, au plus max_count.
+ 
 
 const retryResult = {
   retried: 2,
