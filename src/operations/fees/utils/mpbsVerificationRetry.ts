@@ -2,7 +2,6 @@ import {getAxiosInstance} from "@/config/axios";
 import authProvider from "@/providers/authProvider";
 import {FeeStatusEnum, MpbsStatus} from "@haapi-3d601c85/typescript-client";
 
- 
 export type MpbsVerificationRetryOutcome =
   | "VERIFIED"
   | "STILL_VERIFYING"
@@ -38,7 +37,7 @@ const authHeaders = () => {
   const {bearer} = authProvider.getCachedWhoami();
   return bearer ? {Authorization: `Bearer ${bearer}`} : {};
 };
- 
+
 export const MPBS_RETRY_MAX_COUNT = 50;
 
 export const retryMpbsVerifications = () =>
@@ -55,7 +54,7 @@ const OUTCOMES_NEEDING_ATTENTION: MpbsVerificationRetryOutcome[] = [
   "REFERENCE_NOT_FOUND_IN_PSP",
   "ERROR",
 ];
- 
+
 export const itemsNeedingAttention = (result: MpbsVerificationRetryResult) =>
   (result.items ?? []).filter(
     (item) => item.outcome && OUTCOMES_NEEDING_ATTENTION.includes(item.outcome)
@@ -63,7 +62,7 @@ export const itemsNeedingAttention = (result: MpbsVerificationRetryResult) =>
 
 export const retriedCountOf = (result: MpbsVerificationRetryResult) =>
   result.retried ?? result.items?.length ?? 0;
- 
+
 export const isRetryLimitReached = (result: MpbsVerificationRetryResult) =>
   retriedCountOf(result) >= MPBS_RETRY_MAX_COUNT;
 

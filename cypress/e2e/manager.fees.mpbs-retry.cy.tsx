@@ -1,6 +1,5 @@
 import {feesMpbsMock} from "../fixtures/api_mocks/fees-mocks";
 import {advancedStats} from "../fixtures/api_mocks/fees-stats";
- 
 
 const retryResult = {
   retried: 2,
