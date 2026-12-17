@@ -21,6 +21,7 @@ export const PromotionDocumensoDocumentList = ({
     emptyListMessage="Aucune fiche générée pour cette promotion"
     actions={undefined}
     filterButtons={<DocumensoStatusFilterButtons />}
+    mainSearch={{label: "Référence étudiant", source: "student_ref"}}
     datagridProps={{rowClick: false}}
     listProps={{
       title: " ",
