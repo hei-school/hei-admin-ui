@@ -3,6 +3,9 @@ import {ListMenu, ListMenuItem, SingleMenu} from "@/ui/haLayout/menu/utils";
 import {
   Newspaper as AnnouncementIcon,
   Archive as ArchiveIcon,
+  ReportProblem as ComplaintIcon,
+  ListAlt as ComplaintListIcon,
+  SupervisorAccount as ComplaintRoutingIcon,
   SafetyDivider as CorIcon,
   PostAdd as CreateFeesIcon,
   AccountBalanceWallet as CreditPaymentsIcon,
@@ -124,6 +127,22 @@ const ManagerMenu = () => {
         label="Liste des COR"
         icon={<CorIcon />}
       />
+      <ListMenu
+        label="Réclamations"
+        icon={<ComplaintIcon />}
+        data-testid="complaints-menu"
+      >
+        <ListMenuItem
+          label="Liste des réclamations"
+          icon={<ComplaintListIcon />}
+          to="/complaints"
+        />
+        <ListMenuItem
+          label="Assignements des managers"
+          icon={<ComplaintRoutingIcon />}
+          to="/complaint-routings"
+        />
+      </ListMenu>
       <SingleMenu to="/groups" label="Groupes" icon={<GroupIcon />} />
       <SingleMenu
         to="/announcements"

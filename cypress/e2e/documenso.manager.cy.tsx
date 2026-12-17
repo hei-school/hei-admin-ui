@@ -4,6 +4,7 @@ import {
   documensoPromotionsMock,
   documensoTemplatesMock,
   promotionL1Mock,
+  signedDocumentMock,
   templateL1Mock,
 } from "../fixtures/api_mocks/documenso-mocks";
 
@@ -31,6 +32,11 @@ describe("Manager.Documenso", () => {
       `/promotions/${promotionL1Mock.id}/documenso-documents?page=1&page_size=10`,
       documensoDocumentsMock
     ).as("getPromotionDocuments");
+    cy.intercept(
+      "GET",
+      `/promotions/${promotionL1Mock.id}/documenso-documents?page=*&page_size=*&student_ref=${signedDocumentMock.subject!.ref}`,
+      [signedDocumentMock]
+    ).as("getDocumentsByStudentRef");
 
     cy.getByTestid("docs").click();
     cy.getByTestid("documenso-documents-menu").click();
@@ -59,5 +65,22 @@ describe("Manager.Documenso", () => {
       "have.length",
       documensoDocumentsMock.length
     );
+  });
+
+  it("filters the documents by student reference", () => {
+    cy.wait("@getTemplates");
+    cy.contains("td", templateL1Mock.title!).click();
+    cy.wait("@getPromotions");
+
+    cy.getByTestid("see-documenso-documents-button").click();
+    cy.wait("@getPromotionDocuments");
+
+    cy.getByTestid("main-search-filter").type(signedDocumentMock.subject!.ref!);
+    cy.wait("@getDocumentsByStudentRef");
+
+    cy.get("table tbody tr")
+      .should("have.length", 1)
+      .first()
+      .should("contain", signedDocumentMock.subject!.ref);
   });
 });

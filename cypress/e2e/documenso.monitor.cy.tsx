@@ -58,6 +58,13 @@ describe("Monitor.Documenso", () => {
       .and("contain", "En attente de signature");
   });
 
+  it("does not offer the student reference search, reserved to admins and managers", () => {
+    openDocumensoDocuments();
+
+    cy.get("table tbody tr").should("exist");
+    cy.getByTestid("main-search-filter").should("not.exist");
+  });
+
   it("signs a pending document without leaving HEI Admin", () => {
     openDocumensoDocuments();
 

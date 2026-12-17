@@ -11,6 +11,7 @@ import {documensoApi} from "./api";
 type PromotionFilter = {
   level?: StudentLevel;
   status?: DocumensoDocumentStatus;
+  student_ref?: string;
 };
 
 type PromotionMeta = {
@@ -36,13 +37,14 @@ const promotionDocumensoDocumentsProvider: HaDataProviderType<
     filter: PromotionFilter,
     meta: PromotionMeta
   ) => {
-    const {level, status} = filter ?? {};
+    const {level, status, student_ref} = filter ?? {};
     const {data} = await documensoApi().getPromotionDocumensoDocuments(
       meta.promotionId,
       level,
       status,
       page,
-      perPage
+      perPage,
+      student_ref
     );
     if (!meta.templateTitle) {
       return {data};

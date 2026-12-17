@@ -13,6 +13,7 @@ describe("Manager.Work.Docs.Download", () => {
   beforeEach(() => {
     cy.intercept("GET", `/students?*`, studentsMock);
     cy.intercept("GET", `/students/${student1Mock.id}`, student1Mock);
+    cy.intercept("GET", `/students/${student1Mock.id}/level`, "L1");
     cy.intercept(
       "GET",
       `/students/${student1Mock.id}/work_files?*`,
@@ -28,7 +29,6 @@ describe("Manager.Work.Docs.Download", () => {
       `/users/${student1Mock.id}/work_files/raw?filename=new_document&work_study_status=WORKING*`,
       newWorkerDoc
     );
-
     cy.mockLogin({role: "MANAGER"});
     cy.visit("/profile");
     cy.getByTestid("students-menu").click();
