@@ -62,6 +62,16 @@ describe("Admin.Documenso", () => {
       `${PROMOTION_DOCUMENTS_URL}?status=PENDING&page=1&page_size=10`,
       [pendingDocumentMock]
     ).as("getPendingDocuments");
+    cy.intercept(
+      "GET",
+      `${PROMOTION_DOCUMENTS_URL}?page=*&page_size=*&student_ref=${signedDocumentMock.subject!.ref}`,
+      [signedDocumentMock]
+    ).as("getDocumentsByStudentRef");
+    cy.intercept(
+      "GET",
+      `${PROMOTION_DOCUMENTS_URL}?status=PENDING&page=*&page_size=*&student_ref=${pendingDocumentMock.subject!.ref}`,
+      [pendingDocumentMock]
+    ).as("getPendingDocumentsByStudentRef");
     cy.intercept("POST", PROMOTION_DOCUMENTS_URL, generationResultMock).as(
       "generateDocuments"
     );
@@ -188,6 +198,48 @@ describe("Admin.Documenso", () => {
       .first()
       .should("contain", pendingDocumentMock.subject!.ref);
     cy.contains("td", rejectedDocumentMock.subject!.ref!).should("not.exist");
+  });
+
+  it("filters the documents by student reference", () => {
+    openDocumensoPage();
+    openL1PromotionDocuments();
+
+    cy.getByTestid("main-search-filter")
+      .should("have.attr", "placeholder", "Référence étudiant")
+      .type(signedDocumentMock.subject!.ref!);
+
+    cy.wait("@getDocumentsByStudentRef")
+      .its("request.url")
+      .should("contain", `student_ref=${signedDocumentMock.subject!.ref}`);
+
+    cy.get("table tbody tr")
+      .should("have.length", 1)
+      .first()
+      .should("contain", signedDocumentMock.subject!.ref);
+    cy.contains("td", pendingDocumentMock.subject!.ref!).should("not.exist");
+    cy.contains("td", rejectedDocumentMock.subject!.ref!).should("not.exist");
+  });
+
+  it("keeps the status filter while searching by student reference", () => {
+    openDocumensoPage();
+    openL1PromotionDocuments();
+
+    cy.contains("button", "En attente").click();
+    cy.wait("@getPendingDocuments");
+
+    cy.getByTestid("main-search-filter").type(
+      pendingDocumentMock.subject!.ref!
+    );
+
+    cy.wait("@getPendingDocumentsByStudentRef")
+      .its("request.url")
+      .should("contain", "status=PENDING")
+      .and("contain", `student_ref=${pendingDocumentMock.subject!.ref}`);
+
+    cy.get("table tbody tr")
+      .should("have.length", 1)
+      .first()
+      .should("contain", pendingDocumentMock.subject!.ref);
   });
 
   it("walks back to the templates through the breadcrumbs", () => {
